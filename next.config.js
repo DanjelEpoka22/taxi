@@ -1,10 +1,3 @@
 /** @type {import('next').NextConfig} */
-const nextConfig = {
-  images: {
-    remotePatterns: [
-      { protocol: 'https', hostname: '**' }
-    ]
-  }
-};
-
-module.exports = nextConfig;
+// Faqja ndërtohet si skedarë statikë në dosjen out/. Paneli i shoferit përdor netlify/functions.
+module.exports = { output: 'export', trailingSlash: true };

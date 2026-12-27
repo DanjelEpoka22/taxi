@@ -14,6 +14,13 @@
   --surface-glass: rgba(255, 255, 255, 0.65);
   --overlay-fade: linear-gradient(to bottom, rgba(16, 21, 31, 0.15), var(--bg) 92%);
   --on-accent: #ffffff;
+  --taxi: #C77F0A;
+  --map-land: #ffffff;
+  --map-far: #E3E9EE;
+  --map-sea: #B5DCEB;
+  --map-line: #A9BCC8;
+  --map-dot: #64748B;
+  --map-road: #B4C1CC;
 }
 
 .dark {
@@ -24,10 +31,17 @@
   --border: #243149;
   --accent: #2DD4BF;
   --accent-2: #22D3EE;
-  --muted: #8996AC;
+  --muted: #A3B0C4;
   --surface-glass: rgba(18, 26, 44, 0.55);
   --overlay-fade: linear-gradient(to bottom, rgba(11, 17, 32, 0.25), var(--bg) 92%);
   --on-accent: #0B1120;
+  --taxi: #FFC247;
+  --map-land: #1A2740;
+  --map-far: #0F172A;
+  --map-sea: #0A3A52;
+  --map-line: #33486A;
+  --map-dot: #A7B6CC;
+  --map-road: #3E5478;
 }
 
 * {
@@ -45,7 +59,6 @@ body {
 
 ::selection {
   background: var(--accent);
-  color: #0B1120;
 }
 
 ::-webkit-scrollbar {
@@ -63,16 +76,6 @@ body {
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
-}
-
-.grain-overlay {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 1;
-  opacity: 0.5;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
 }
 
 /* ==== modern surface helpers ==== */
@@ -93,7 +96,6 @@ body {
   border-radius: 1rem;
   padding: 1px;
   background: linear-gradient(135deg, var(--accent), transparent 40%, transparent 60%, var(--accent-2));
-  opacity: 0.9;
 }
 .gradient-border > * {
   border-radius: calc(1rem - 1px);
@@ -105,23 +107,6 @@ body {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-}
-
-/* soft blurred color blobs used as background decoration behind sections */
-.glow {
-  position: absolute;
-  border-radius: 9999px;
-  filter: blur(90px);
-  pointer-events: none;
-  z-index: 0;
-}
-.glow-accent {
-  background: var(--accent);
-  opacity: 0.25;
-}
-.glow-accent-2 {
-  background: var(--accent-2);
-  opacity: 0.2;
 }
 
 /* ==== hero video background ==== */
@@ -143,36 +128,20 @@ body {
   content: '';
   position: absolute;
   inset: 0;
-  background: var(--overlay-fade);
+  background: linear-gradient(90deg, rgba(8, 13, 26, .82), rgba(8, 13, 26, .45) 45%, transparent 72%), linear-gradient(to bottom, transparent 62%, #0B1120);
 }
-
-/* signature element: the route line drawn across the hero, with a car
-   marker that travels along it on load. path length is set inline per-svg
-   via stroke-dasharray/offset in the component. */
-.route-path {
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-dasharray: 1000;
-  stroke-dashoffset: 1000;
-  animation: draw-route 2.4s ease-out forwards 0.3s;
-}
-
-@keyframes draw-route {
-  to { stroke-dashoffset: 0; }
-}
-
-.route-marker {
-  offset-rotate: 0deg;
-  animation: travel-route 2.6s ease-out forwards 0.3s;
+.hero-media video { object-position: 68% 50%; }
+.hero { min-height: min(92vh, 900px); }
+/* Në telefon teksti qëndron sipër dhe taksia poshtë tij, që të mos mbulohet. */
+@media (max-width: 767px) {
+  .hero-media { background: #0B1120; }
+  .hero-media video { position: absolute; bottom: 0; height: 640px; object-position: 69% 50%; }
+  .hero-media::after { background: linear-gradient(to top, #0B1120, transparent 130px, transparent 380px, #0B1120 635px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .route-path, .route-marker {
-    animation: none !important;
-    stroke-dashoffset: 0 !important;
-  }
+  .map-active { animation: none !important; stroke-dashoffset: 0 !important; }
+  .map-car { display: none; }
   * {
     scroll-behavior: auto !important;
   }
@@ -180,3 +149,45 @@ body {
 
 .scrollbar-none::-webkit-scrollbar { display: none; }
 .scrollbar-none { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ==== pjesët e përbashkëta ==== */
+.header-bg { background: color-mix(in srgb, var(--bg) 86%, transparent); }
+::selection { color: var(--on-accent); }
+.studio { background: radial-gradient(ellipse 70% 46% at 50% 44%, #1d3350, #0B1120 75%); }
+
+@layer components {
+  .title { @apply font-display font-bold text-[1.9rem] md:text-[2.75rem] leading-[1.12] tracking-tight; text-wrap: balance; }
+  .lead { @apply mt-3 text-lg leading-relaxed text-[var(--muted)] max-w-2xl; }
+  .card { @apply rounded-2xl border border-[var(--border)] bg-[var(--surface)]; }
+  .field { @apply flex flex-col justify-end gap-1.5 text-[15px] font-medium text-[var(--muted)] min-w-0; }
+  .field input, .field select { @apply w-full h-12 px-3.5 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] text-base text-[var(--fg)] min-w-0; }
+  .btn-main, .btn-ghost, .btn-line, .btn-wa { @apply inline-flex items-center justify-center gap-2.5 h-14 px-6 rounded-full font-semibold transition-colors whitespace-nowrap; }
+  .btn-main { @apply bg-[var(--accent)] text-[var(--on-accent)] hover:bg-[var(--accent-2)]; }
+  .btn-ghost { @apply glass-card hover:border-[var(--accent)]; }
+  .btn-line { @apply h-12 px-5 border border-[var(--border)] hover:border-[var(--accent)] hover:text-[var(--accent)]; }
+  .btn-wa { @apply bg-[#25D366] text-[#06231a] hover:bg-[#4be083]; }
+  .btn-big { @apply inline-flex items-center justify-center gap-3 h-[72px] rounded-xl text-white text-xl font-semibold hover:brightness-110 transition; }
+}
+.dark input, .dark select { color-scheme: dark; }
+html:not(.dark) .dark { color: var(--fg); }
+
+/* ==== harta ==== */
+.map-road { fill: none; stroke: var(--map-road); stroke-width: 3; stroke-linecap: round; }
+.map-glow { fill: none; stroke: var(--accent); stroke-width: 13; opacity: .2; stroke-linecap: round; }
+.map-active { fill: none; stroke: var(--accent); stroke-width: 4.5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw-route 1.1s ease-out forwards; }
+@keyframes draw-route { to { stroke-dashoffset: 0; } }
+.map-car { fill: var(--taxi); stroke: var(--map-land); stroke-width: 2.5; }
+.map-city { font: 600 21px var(--font-body); fill: var(--fg); opacity: .82; paint-order: stroke; stroke: var(--map-land); stroke-width: 5px; stroke-linejoin: round; }
+.map-city.on { opacity: 1; font-weight: 600; }
+.map-water { font: 500 17px var(--font-body); fill: var(--muted); }
+.car-beam { transition: opacity .18s; }
+@media (max-width: 640px) { .map-city { font-size: 27px; } .map-water { font-size: 22px; } }
+
+/* ==== paneli i shoferit: gjithmonë i çelët, që të lexohet në diell ==== */
+.panel { background: #F4F6F8; color: #10151F; }
+.panel section { padding: 30px 0; border-bottom: 2px solid #CBD5DF; }
+.panel h2 { font: 700 30px/1.2 var(--font-display); margin-bottom: 4px; }
+.p-field { display: grid; gap: 6px; font-weight: 600; }
+.p-field input, .p-field textarea { width: 100%; min-height: 62px; padding: 12px 16px; font-size: 22px; color: #10151F; background: #fff; border: 2px solid #64748B; border-radius: 12px; color-scheme: light; }
+.p-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 62px; padding: 0 28px; border-radius: 14px; font-size: 21px; font-weight: 600; background: #0B6B63; color: #fff; }
+.p-line { background: #fff; color: #10151F; border: 2px solid #64748B; }

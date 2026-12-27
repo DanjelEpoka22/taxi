@@ -1,7 +1,10 @@
-node_modules
-.next
-out
+node_modules/
+.next/
+out/
+.netlify/
 .env
-.env.local
+.env.*
+!.env.example
+.vs/
 .DS_Store
 npm-debug.log*

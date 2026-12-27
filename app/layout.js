@@ -1,24 +1,25 @@
-import { Space_Grotesk, Inter, JetBrains_Mono } from 'next/font/google';
+import localFont from 'next/font/local';
 import './globals.css';
 import { AppProvider } from '../lib/context';
 
-const display = Space_Grotesk({ subsets: ['latin'], weight: ['500', '600', '700'], variable: '--font-display' });
-const body = Inter({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-body' });
-const mono = JetBrains_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-mono' });
+const display = localFont({ variable: '--font-display', src: [{ path: '../fonts/space-grotesk-latin-500-normal.woff2', weight: '500' }, { path: '../fonts/space-grotesk-latin-700-normal.woff2', weight: '700' }] });
+const body = localFont({ variable: '--font-body', src: [{ path: '../fonts/inter-latin-400-normal.woff2', weight: '400' }, { path: '../fonts/inter-latin-500-normal.woff2', weight: '500' }, { path: '../fonts/inter-latin-600-normal.woff2', weight: '600' }] });
 
+// Netlify e jep vetë adresën e faqes gjatë ndërtimit (variabla URL).
 export const metadata = {
-  title: 'Taxi Luli | Transferta Aeroporti Rinas & Tiranë',
-  description: 'Taxi privat në Elbasan. Transferta drejt Aeroportit të Rinasit, Tiranës dhe çdo destinacioni tjetër. Rezervim i shpejtë në WhatsApp, çmim i qartë.',
-  keywords: ['Taxi Luli', 'taxi aeroport rinas', 'transferta elbasan tirane', 'airport transfer elbasan'],
+  metadataBase: new URL(process.env.URL || 'http://localhost:3000'),
+  title: 'Taxi Luli | Taksi në Elbasan, Rinas, Tiranë, Durrës',
+  description: 'Elektriken e karikon. Klasiken e shijon. Taksi nga Elbasani për në aeroportin e Rinasit, Tiranë, Durrës e kudo tjetër. Rezervo në WhatsApp.',
+  openGraph: { type: 'website', locale: 'sq_AL', title: 'Taxi Luli, Elbasan', description: 'Elektriken e karikon. Klasiken e shijon.', images: [{ url: '/images/og.jpg', width: 1200, height: 630 }] },
+  icons: { icon: '/icon.svg' },
 };
+export const viewport = { themeColor: '#0B1120' };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="sq">
-      <body className={`${display.variable} ${body.variable} ${mono.variable} font-body bg-asphalt text-cream antialiased`}>
-        <AppProvider>
-          {children}
-        </AppProvider>
+    <html lang="sq" className="dark">
+      <body className={`${display.variable} ${body.variable} font-body antialiased`}>
+        <AppProvider>{children}</AppProvider>
       </body>
     </html>
   );
