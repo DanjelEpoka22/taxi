@@ -11,7 +11,7 @@ export default function Footer() {
         <div className="max-w-6xl mx-auto px-5 py-9 flex flex-wrap items-center gap-x-8 gap-y-3">
           <span className="flex items-center gap-2.5 font-display font-bold text-lg"><Logo size={28} />Taxi Luli</span>
           <span className="text-[var(--muted)]">{t('place')}</span>
-          <a href="/shoferi/" className="sm:ml-auto py-2.5 text-[var(--muted)] hover:text-[var(--fg)] underline underline-offset-4">{t('driver')}</a>
+          
         </div>
       </footer>
       {/* Në telefon: dy butonat kryesorë gjithmonë në fund të ekranit */}
